@@ -3,6 +3,8 @@ import pg from 'pg';
 const { Pool } = pg;
 
 export function createDatabase({ connectionString = process.env.DATABASE_URL } = {}) {
+  validateConnectionString(connectionString);
+
   const pool = connectionString
     ? new Pool({
         connectionString,
@@ -68,6 +70,20 @@ export function createDatabase({ connectionString = process.env.DATABASE_URL } =
       }
     }
   };
+}
+
+function validateConnectionString(connectionString) {
+  if (!connectionString) {
+    return;
+  }
+
+  const placeholderPattern = /\b(USER|PASSWORD|HOST|DATABASE)\b/;
+
+  if (placeholderPattern.test(connectionString)) {
+    throw new Error(
+      'DATABASE_URL still contains placeholder values. Update .env with a real PostgreSQL connection string.'
+    );
+  }
 }
 
 function shouldUseSsl(connectionString) {
