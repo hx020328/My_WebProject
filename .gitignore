@@ -1,5 +1,20 @@
 node_modules/
 .env
+.envrc
 .DS_Store
 server/public/
 npm-debug.log*
+
+# Build and cache output
+dist/
+build/
+.cache/
+coverage/
+
+# Python files from the initial GitHub template
+__pycache__/
+*.py[codz]
+*$py.class
+.venv/
+venv/
+env/
